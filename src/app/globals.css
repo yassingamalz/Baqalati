@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14203a;
+  --color-muted: #586581;
+  --color-page: #eff3f8;
+  --color-line: #d5ddea;
+  --color-brand: #1550d1;
+  --color-brand-dark: #0f3da3;
+  --color-tint: #e2ebfd;
+  --color-ok: #08754b;
+  --color-ok-tint: #dcf3e8;
+  --color-warn: #8f4d00;
+  --color-warn-tint: #ffedcc;
+  --color-danger: #b3261e;
+  --color-danger-tint: #fce4e1;
+  --font-sans: var(--font-readex), system-ui, sans-serif;
+  --animate-scanned: scanned 0.5s ease-out;
+
+  @keyframes scanned {
+    0% {
+      border-color: #4ade80;
+      background-color: rgb(74 222 128 / 0.45);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto auto 0;
+  }
+  dialog::backdrop {
+    background: rgb(20 32 58 / 0.55);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-5 font-medium text-white active:bg-brand-dark disabled:opacity-50;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 font-medium text-ink active:bg-tint disabled:opacity-50;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-xl border border-line bg-white px-3.5 text-base leading-loose placeholder:text-muted;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

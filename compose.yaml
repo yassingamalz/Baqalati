@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: baqalati
+      POSTGRES_PASSWORD: baqalati
+      POSTGRES_DB: baqalati
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U baqalati"]
+      interval: 5s
+      retries: 10
+volumes:
+  db:
